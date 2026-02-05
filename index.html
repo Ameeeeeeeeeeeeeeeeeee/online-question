@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Test your knowledge with our modern, interactive quiz platform. Choose from categories like Math, Science, History, and General Knowledge."
+    />
+
+    <!-- SEO Meta Tags -->
+    <title>QuizMaster - Interactive Online Quiz Platform</title>
+    <meta
+      name="keywords"
+      content="quiz, online quiz, trivia, test, knowledge, education"
+    />
+    <meta name="author" content="QuizMaster" />
+
+    <!-- Favicon (emoji as favicon) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- ===============================================
+         HEADER & NAVIGATION
+         =============================================== -->
+      <header class="header">
+        <nav class="nav-container">
+          <a href="#" class="logo" id="logoLink">
+            <span class="logo-icon">🎯</span>
+            <span>QuizMaster</span>
+          </a>
+
+          <div class="nav-actions">
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Toggle dark mode"
+            >
+              <span id="themeIcon">🌙</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- ===============================================
+         MAIN CONTENT AREA
+         =============================================== -->
+      <main class="main-content">
+        <!-- ===============================================
+           HOME SCREEN - Category Selection
+           =============================================== -->
+        <section class="home-screen" id="homeScreen">
+          <div class="hero-section">
+            <h1 class="hero-title">Challenge Your Mind</h1>
+            <p class="hero-subtitle">
+              Test your knowledge across multiple categories. Track your
+              progress, compete against time, and become a QuizMaster!
+            </p>
+          </div>
+
+          <div class="categories-grid" id="categoriesGrid">
+            <!-- Categories will be dynamically populated by JavaScript -->
+          </div>
+        </section>
+
+        <!-- ===============================================
+           QUIZ SCREEN - Active Quiz
+           =============================================== -->
+        <section class="quiz-screen hidden" id="quizScreen">
+          <!-- Quiz Header with Category and Timer -->
+          <div class="quiz-header">
+            <div class="quiz-title-section">
+              <div class="quiz-category-badge" id="quizCategoryBadge">
+                <span id="categoryIconQuiz">🎯</span>
+                <span id="categoryNameQuiz">Quiz</span>
+              </div>
+
+              <div class="timer-container">
+                <span class="timer-icon">⏱️</span>
+                <span class="timer-text" id="timerDisplay">00:30</span>
+              </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+              <div class="progress-info">
+                <span id="progressText">Question 1 of 10</span>
+                <span id="progressPercentage">10%</span>
+              </div>
+              <div class="progress-bar">
+                <div
+                  class="progress-fill"
+                  id="progressFill"
+                  style="width: 10%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="question-card" id="questionCard">
+            <div class="question-number" id="questionNumber">Question 1</div>
+            <h2 class="question-text" id="questionText">Loading question...</h2>
+
+            <div class="answers-grid" id="answersGrid">
+              <!-- Answer options will be dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Quiz Controls -->
+          <div class="quiz-controls">
+            <button class="btn btn-secondary" id="prevBtn" disabled>
+              <span>← Previous</span>
+            </button>
+
+            <button class="btn btn-danger" id="quitBtn">
+              <span>Quit Quiz</span>
+            </button>
+
+            <button class="btn btn-primary" id="nextBtn">
+              <span id="nextBtnText">Next →</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===============================================
+           RESULTS SCREEN - Quiz Results
+           =============================================== -->
+        <section class="results-screen hidden" id="resultsScreen">
+          <div class="results-card">
+            <div class="results-icon" id="resultsIcon">🎉</div>
+            <h1 class="results-title" id="resultsTitle">Congratulations!</h1>
+            <p class="results-message" id="resultsMessage">
+              You've completed the quiz!
+            </p>
+
+            <!-- Score Display -->
+            <div class="score-display">
+              <div class="score-percentage" id="scorePercentage">0%</div>
+              <div class="score-label">Your Score</div>
+            </div>
+
+            <!-- Statistics Grid -->
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-value correct" id="correctCount">0</div>
+                <div class="stat-label">Correct</div>
+              </div>
+
+              <div class="stat-item">
+                <div class="stat-value incorrect" id="incorrectCount">0</div>
+                <div class="stat-label">Incorrect</div>
+              </div>
+
+              <div class="stat-item">
+                <div class="stat-value total" id="totalQuestions">0</div>
+                <div class="stat-label">Total</div>
+              </div>
+            </div>
+
+            <!-- Question Review Section -->
+            <div class="question-review-section">
+              <h2 class="review-title">📋 Question Review</h2>
+              <p class="review-subtitle">Review your answers and learn from your mistakes</p>
+              <div class="questions-review-list" id="questionsReviewList">
+                <!-- Questions review will be dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Results Actions -->
+            <div class="results-actions">
+              <button class="btn btn-secondary" id="homeBtn">
+                <span>← Back to Home</span>
+              </button>
+              <button class="btn btn-primary" id="retryBtn">
+                <span>🔄 Retry Quiz</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="quiz-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
